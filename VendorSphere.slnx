@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="VendorSphere.Api/VendorSphere.Api.csproj" />
+  <Project Path="VendorSphere.Tests/VendorSphere.Tests.csproj" />
+</Solution>
