@@ -1,5 +1,6 @@
 ﻿import { useCallback, useEffect, useState } from 'react';
-import { Alert, Box, Button, Chip, Paper, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
+import { Box, Button, Chip, Paper, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
+import MessageAlert from '../../MessageAlert';
 import { useAuth } from '../../hooks/useAuth';
 import { getErrorMessage } from '../../utils';
 import { userApi } from './userApi';
@@ -42,7 +43,7 @@ export default function UsersPage() {
                 <Button variant="contained" onClick={() => setDialog({ mode: 'create' })}>Add user</Button>
             </Box>
 
-            {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
+            {error && <MessageAlert message={error} severity="error" onClose={() => setError('')} sx={{ mb: 2 }} />}
 
             <Table size="small">
                 <TableHead>

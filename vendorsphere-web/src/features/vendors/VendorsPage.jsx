@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
-    Alert, Box, Button, Chip, FormControl, InputLabel, MenuItem, Paper, Select, Table, TableBody,
+    Box, Button, Chip, FormControl, InputLabel, MenuItem, Paper, Select, Table, TableBody,
     TableCell, TableContainer, TableHead, TablePagination, TableRow, TextField, Typography,
 } from '@mui/material';
+import MessageAlert from '../../MessageAlert';
 import { useAuth } from '../../hooks/useAuth';
 import { getErrorMessage } from '../../utils';
 import { vendorApi } from './vendorApi';
@@ -20,7 +21,7 @@ export default function VendorsPage() {
     const [categories, setCategories] = useState([]);
     const [editing, setEditing] = useState(null);   // null = closed, {} = new vendor, vendor = edit
     const [error, setError] = useState('');
-
+    const [notice, setNotice] = useState({ message: '', severity: 'success' });
     const loadCategories = useCallback(
         () => vendorApi.categories().then(setCategories).catch(() => { }), []);
 
@@ -50,7 +51,7 @@ export default function VendorsPage() {
         setPage(0);
     };
 
-    const act = useConfirmedAction(load, setError);
+    const act = useConfirmedAction(load, (message, severity) => setNotice({ message, severity }));
     const toggleActive = async (vendor) => {
         await act({
             title: vendor.isActive ? 'Deactivate vendor?' : 'Activate vendor?',
@@ -95,7 +96,8 @@ export default function VendorsPage() {
                 </FormControl>
             </Box>
 
-            {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
+            {error && <MessageAlert message={error} severity="error" onClose={() => setError('')} sx={{ mb: 2 }} />}
+            <MessageAlert message={notice.message} severity={notice.severity} onClose={() => setNotice({ message: '', severity: 'success' })} sx={{ mb: 2 }} />
 
             <TableContainer>
                 <Table size="small">

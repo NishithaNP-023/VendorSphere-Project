@@ -33,7 +33,7 @@ public class CreateOrderRequest
 
 public class OrderQuery : PagedQuery
 {
-    public string? Search { get; set; }       // PO number or vendor name
+    public string? Search { get; set; }      
     public string? Status { get; set; }
     public int? VendorId { get; set; }
     public bool? Overdue { get; set; }

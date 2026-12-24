@@ -1,8 +1,9 @@
 ﻿import { useEffect, useMemo, useState } from 'react';
 import {
-    Alert, Box, Button, Chip, FormControl, InputLabel, MenuItem, Paper, Select, Table, TableBody,
+    Box, Button, Chip, FormControl, InputLabel, MenuItem, Paper, Select, Table, TableBody,
     TableCell, TableContainer, TableHead, TablePagination, TableRow, TextField, Typography,
 } from '@mui/material';
+import MessageAlert from '../../MessageAlert';
 import { useAuth } from '../../hooks/useAuth';
 import { usePagedList } from '../../hooks/usePagedList';
 import { formatMoney } from '../../utils';
@@ -17,7 +18,7 @@ export default function ProductsPage() {
 
     const [filters, setFilters] = useState({ search: '', category: '', status: '' });
     const [categories, setCategories] = useState([]);
-    const [dialog, setDialog] = useState(null);       // null = closed, { id } = open (no id = new product)
+    const [dialog, setDialog] = useState(null);       
     const [actionError, setActionError] = useState('');
 
     const params = useMemo(() => ({
@@ -26,7 +27,7 @@ export default function ProductsPage() {
         isActive: filters.status === '' ? undefined : filters.status === 'active',
     }), [filters]);
 
-    const { data, page, setPage, error, reload } = usePagedList(productApi.search, params, PAGE_SIZE);
+    const { data, page, setPage, error, setError, reload } = usePagedList(productApi.search, params, PAGE_SIZE);
 
     const loadCategories = () => productApi.categories().then(setCategories).catch(() => { });
     useEffect(() => { loadCategories(); }, []);
@@ -81,7 +82,7 @@ export default function ProductsPage() {
                 </FormControl>
             </Box>
 
-            {(error || actionError) && <Alert severity="error" sx={{ mb: 2 }}>{error || actionError}</Alert>}
+            <MessageAlert message={error || actionError} severity="error" onClose={() => { setError(''); setActionError(''); }} sx={{ mb: 2 }} />
 
             <TableContainer>
                 <Table size="small">

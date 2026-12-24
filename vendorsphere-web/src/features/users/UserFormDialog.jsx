@@ -1,8 +1,9 @@
 ﻿import { useState } from 'react';
-import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, MenuItem, TextField } from '@mui/material';
+import { Button, Dialog, DialogActions, DialogContent, DialogTitle, MenuItem, TextField } from '@mui/material';
+import MessageAlert from '../../MessageAlert';
 import { getErrorMessage } from '../../utils';
 import { userApi } from './userApi';
-
+import PasswordField from '../../PasswordField';
 export default function UserFormDialog({ mode, user, onClose, onSaved }) {
     const isReset = mode === 'reset';
     const [form, setForm] = useState({ username: '', role: 'Officer', password: '' });
@@ -31,7 +32,7 @@ export default function UserFormDialog({ mode, user, onClose, onSaved }) {
             <form onSubmit={submit}>
                 <DialogTitle>{isReset ? `Reset password for ${user.username}` : 'Add user'}</DialogTitle>
                 <DialogContent>
-                    {error && <Alert severity="error" sx={{ mb: 1 }}>{error}</Alert>}
+                    <MessageAlert message={error} severity="error" onClose={() => setError('')} sx={{ mb: 1 }} />
                     {!isReset && (
                         <>
                             <TextField label="Username" required fullWidth margin="dense" autoFocus
@@ -42,7 +43,7 @@ export default function UserFormDialog({ mode, user, onClose, onSaved }) {
                             </TextField>
                         </>
                     )}
-                    <TextField label={isReset ? 'New password' : 'Password'} type="password" required fullWidth margin="dense"
+                    <PasswordField label={isReset ? 'New password' : 'Password'} required fullWidth margin="dense"
                         helperText="At least 8 characters, with a letter and a digit."
                         value={form.password} onChange={setField('password')} />
                 </DialogContent>

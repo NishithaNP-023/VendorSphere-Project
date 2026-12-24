@@ -1,11 +1,13 @@
 ﻿import { useCallback, useEffect, useState } from 'react';
 import {
-    Alert, Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, Paper, Table, TableBody,
+    Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, Paper, Table, TableBody,
     TableCell, TableHead, TableRow, TextField, Typography,
 } from '@mui/material';
+import MessageAlert from '../../MessageAlert';
 import api from '../../api';
 import { formatDateTime, getErrorMessage } from '../../utils';
 import { useConfirmedAction } from '../../hooks/useConfirmedAction';
+import PasswordField from '../../PasswordField';
 const orgApi = {
     list: () => api.get('/organizations').then((r) => r.data),
     create: (body) => api.post('/organizations', body).then((r) => r.data),
@@ -37,12 +39,12 @@ function CreateDialog({ onClose, onSaved }) {
             <form onSubmit={submit}>
                 <DialogTitle>Add organization</DialogTitle>
                 <DialogContent>
-                    {error && <Alert severity="error" sx={{ mb: 1 }}>{error}</Alert>}
+                    <MessageAlert message={error} severity="error" onClose={() => setError('')} />
                     <TextField label="Organization name" required fullWidth margin="dense" autoFocus
                         value={form.name} onChange={setField('name')} />
                     <TextField label="First admin username" required fullWidth margin="dense"
                         value={form.adminUsername} onChange={setField('adminUsername')} />
-                    <TextField label="First admin password" type="password" required fullWidth margin="dense"
+                    <PasswordField label="First admin password" required fullWidth margin="dense"
                         helperText="At least 8 characters, with a letter and a digit."
                         value={form.adminPassword} onChange={setField('adminPassword')} />
                 </DialogContent>
@@ -87,7 +89,7 @@ export default function OrganizationsPage() {
                 <Button variant="contained" onClick={() => setShowCreate(true)}>Add organization</Button>
             </Box>
 
-            {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
+            <MessageAlert message={error} severity="error" onClose={() => setError('')} />
 
             <Table size="small">
                 <TableHead>

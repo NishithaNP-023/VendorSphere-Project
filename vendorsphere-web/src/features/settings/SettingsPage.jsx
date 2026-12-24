@@ -1,5 +1,6 @@
 ﻿import { useEffect, useState } from 'react';
-import { Alert, Box, Button, Paper, TextField, Typography } from '@mui/material';
+import { Box, Button, Paper, TextField, Typography } from '@mui/material';
+import MessageAlert from '../../MessageAlert';
 import { getErrorMessage } from '../../utils';
 import { settingsApi } from '../evaluation/evaluationApi';
 
@@ -19,7 +20,7 @@ export default function SettingsPage() {
         settingsApi.get().then(setForm).catch((err) => setError(getErrorMessage(err)));
     }, []);
 
-    if (!form) return error ? <Alert severity="error">{error}</Alert> : <Typography>Loading...</Typography>;
+    if (!form) return error ? <MessageAlert message={error} severity="error" onClose={() => setError('')} /> : <Typography>Loading...</Typography>;
 
     const total = form.deliveryWeight + form.qualityWeight + form.pricingWeight;
     const setField = (key) => (e) => {
@@ -45,8 +46,8 @@ export default function SettingsPage() {
         <Paper sx={{ p: 3, maxWidth: 480 }}>
             <Typography variant="h5" sx={{ mb: 2 }}>Scoring settings</Typography>
             <form onSubmit={submit}>
-                {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
-                {saved && <Alert severity="success" sx={{ mb: 2 }}>Settings saved. Run an evaluation to use them.</Alert>}
+                <MessageAlert message={error} severity="error" onClose={() => setError('')} sx={{ mb: 2 }} />
+                <MessageAlert message={saved ? 'Settings saved. Run an evaluation to use them.' : ''} severity="success" onClose={() => setSaved(false)} sx={{ mb: 2 }} />
 
                 {WEIGHTS.map(([key, label]) => (
                     <TextField key={key} type="number" label={label} fullWidth margin="dense" value={form[key]}

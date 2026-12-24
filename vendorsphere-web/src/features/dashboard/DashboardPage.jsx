@@ -1,6 +1,7 @@
 ﻿import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Alert, Box, Button, Paper, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
+import MessageAlert from '../../MessageAlert';
 import api from '../../api';
 import { formatDate, formatMoney, getErrorMessage } from '../../utils';
 import StatusChip from '../orders/StatusChip';
@@ -8,7 +9,7 @@ import StatusChip from '../orders/StatusChip';
 const StatCard = ({ label, value, color }) => (
     <Paper sx={{ p: 2 }}>
         <Typography variant="body2" color="text.secondary">{label}</Typography>
-        <Typography variant="h4" color={color}>{value}</Typography>
+        <Typography variant="h5" color={color}>{value}</Typography>
     </Paper>
 );
 
@@ -48,7 +49,7 @@ export default function DashboardPage() {
         api.get('/dashboard').then((r) => setData(r.data)).catch((err) => setError(getErrorMessage(err)));
     }, []);
 
-    if (!data) return error ? <Alert severity="error">{error}</Alert> : <Typography>Loading...</Typography>;
+    if (!data) return error ? <MessageAlert message={error} severity="error" onClose={() => setError('')} /> : <Typography>Loading...</Typography>;
 
     return (
         <Box sx={{ display: 'grid', gap: 2 }}>

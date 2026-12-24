@@ -1,9 +1,10 @@
 ﻿import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-    Alert, Box, Button, Checkbox, FormControl, FormControlLabel, InputLabel, MenuItem, Paper, Select, Table,
+    Box, Button, Checkbox, FormControl, FormControlLabel, InputLabel, MenuItem, Paper, Select, Table,
     TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow, TextField, Typography,
 } from '@mui/material';
+import MessageAlert from '../../MessageAlert';
 import { useAuth } from '../../hooks/useAuth';
 import { usePagedList } from '../../hooks/usePagedList';
 import { formatDate, formatMoney } from '../../utils';
@@ -23,7 +24,7 @@ export default function OrdersPage() {
         overdue: filters.overdueOnly ? true : undefined,
     }), [filters]);
 
-    const { data, page, setPage, error } = usePagedList(orderApi.search, params, PAGE_SIZE);
+    const { data, page, setPage, error, setError } = usePagedList(orderApi.search, params, PAGE_SIZE);
 
     const changeFilter = (key) => (e) => {
         const value = key === 'overdueOnly' ? e.target.checked : e.target.value;
@@ -55,7 +56,7 @@ export default function OrdersPage() {
                     control={<Checkbox checked={filters.overdueOnly} onChange={changeFilter('overdueOnly')} />} />
             </Box>
 
-            {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
+            <MessageAlert message={error} severity="error" onClose={() => setError('')} />
 
             <TableContainer>
                 <Table size="small">

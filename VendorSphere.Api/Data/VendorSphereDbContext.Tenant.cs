@@ -14,7 +14,6 @@ public partial class VendorSphereDbContext
         _currentUser = currentUser;
     }
 
-    // -1 matches nothing, so with no organization the filter returns no rows (safe by default)
     private int CurrentOrgId => _currentUser?.OrganizationId ?? -1;
     private bool IsSuperAdmin => _currentUser?.IsSuperAdmin ?? false;
 
@@ -29,7 +28,6 @@ public partial class VendorSphereDbContext
         modelBuilder.Entity<Evaluation>().HasQueryFilter(e => e.OrganizationId == CurrentOrgId);
         modelBuilder.Entity<OrganizationSetting>().HasQueryFilter(e => e.OrganizationId == CurrentOrgId);
 
-        // The Super Admin manages organizations and their admins, but sees no business data
         modelBuilder.Entity<Organization>().HasQueryFilter(e => IsSuperAdmin || e.Id == CurrentOrgId);
         modelBuilder.Entity<User>().HasQueryFilter(e => IsSuperAdmin || e.OrganizationId == CurrentOrgId);
     }
@@ -46,7 +44,6 @@ public partial class VendorSphereDbContext
         return base.SaveChangesAsync(acceptAllChangesOnSuccess, ct);
     }
 
-    // New rows get the user's organization automatically; writing to another organization is blocked
     private void ApplyTenant()
     {
         if (_currentUser?.OrganizationId is not int orgId) return;

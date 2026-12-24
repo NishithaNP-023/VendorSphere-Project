@@ -1,6 +1,7 @@
 ﻿import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Alert, Box, Button, MenuItem, Paper, TextField, Typography } from '@mui/material';
+import MessageAlert from '../../MessageAlert';
 import { addDays, formatMoney, getErrorMessage, toISODate } from '../../utils';
 import { vendorApi } from '../vendors/vendorApi';
 import { productApi } from '../products/productApi';
@@ -94,7 +95,7 @@ export default function OrderCreatePage() {
         <Paper sx={{ p: 3 }}>
             <Typography variant="h5" sx={{ mb: 2 }}>New purchase order</Typography>
             <form onSubmit={submit}>
-                {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
+                <MessageAlert message={error} severity="error" onClose={() => setError('')} />
 
                 <Box sx={{ display: 'flex', gap: 2, mb: 3, flexWrap: 'wrap' }}>
                     <TextField select required label="Vendor" value={vendorId} onChange={chooseVendor} sx={{ minWidth: 280 }}>
