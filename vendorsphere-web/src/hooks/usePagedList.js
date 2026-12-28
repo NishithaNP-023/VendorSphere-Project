@@ -15,10 +15,10 @@ export function usePagedList(fetcher, params, pageSize = 10) {
         }
     }, [fetcher, params, page, pageSize]);
 
-    useEffect(() => {                       // small delay so typing doesn't call the API on every key
+    useEffect(() => {                       
         const timer = setTimeout(load, 300);
         return () => clearTimeout(timer);
     }, [load]);
 
-    return { data, page, setPage, error, reload: load };
+    return { data, page, setPage, error, setError, reload: load };
 }

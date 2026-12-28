@@ -1,8 +1,9 @@
 ﻿import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Alert, Box, Button, Paper, TextField, Typography } from '@mui/material';
+import { Box, Button, Paper, TextField, Typography } from '@mui/material';
+import MessageAlert from './MessageAlert';
 import { useAuth } from './hooks/useAuth';
-
+import PasswordField from './PasswordField';
 export default function Login() {
     const { login } = useAuth();
     const navigate = useNavigate();
@@ -37,10 +38,10 @@ export default function Login() {
                     Vendor performance management
                 </Typography>
                 <form onSubmit={submit}>
-                    {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
+                    {error && <MessageAlert message={error} severity="error" onClose={() => setError('')} sx={{ mb: 2 }} />}
                     <TextField label="Username" fullWidth margin="normal" autoFocus
                         value={username} onChange={(e) => setUsername(e.target.value)} />
-                    <TextField label="Password" type="password" fullWidth margin="normal"
+                    <PasswordField label="Password" fullWidth margin="normal"
                         value={password} onChange={(e) => setPassword(e.target.value)} />
                     <Button type="submit" variant="contained" fullWidth disabled={busy} sx={{ mt: 2 }}>
                         {busy ? 'Signing in...' : 'Sign in'}

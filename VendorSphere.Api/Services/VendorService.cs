@@ -2,7 +2,7 @@
 using VendorSphere.Api.Exceptions;
 using VendorSphere.Api.Models;
 using VendorSphere.Api.Repositories;
-
+using System.Text.RegularExpressions;
 namespace VendorSphere.Api.Services;
 
 public class VendorService(IVendorRepository vendors) : IVendorService
@@ -22,6 +22,7 @@ public class VendorService(IVendorRepository vendors) : IVendorService
     public async Task<VendorDto> CreateAsync(CreateVendorRequest request, CancellationToken ct)
     {
         var code = request.VendorCode.Trim().ToUpperInvariant();
+        EnsurePhoneIsValid(request.Phone);
         if (await vendors.CodeExistsAsync(code, ct))
             throw new ConflictException($"Vendor code '{code}' already exists.");
 
@@ -36,6 +37,7 @@ public class VendorService(IVendorRepository vendors) : IVendorService
     public async Task<VendorDto> UpdateAsync(int id, UpdateVendorRequest request, CancellationToken ct)
     {
         var vendor = await GetByIdOrThrowAsync(id, ct);
+        EnsurePhoneIsValid(request.Phone);
         vendor.Apply(request);
         await vendors.SaveChangesAsync(ct);
         return vendor.ToDto();
@@ -49,6 +51,16 @@ public class VendorService(IVendorRepository vendors) : IVendorService
         await vendors.SaveChangesAsync(ct);
     }
 
+    private static readonly Regex PhonePattern = new(@"^[6-9]\d{9}$");
+
+    private static void EnsurePhoneIsValid(string? phone)
+    {
+        if (string.IsNullOrWhiteSpace(phone)) return;
+
+        if (!PhonePattern.IsMatch(phone.Trim()))
+            throw new BusinessRuleException(
+                "Phone number must be exactly 10 digits and start with 6, 7, 8 or 9.");
+    }
     private async Task<Vendor> GetByIdOrThrowAsync(int id, CancellationToken ct) =>
         await vendors.GetByIdAsync(id, ct) ?? throw new NotFoundException("Vendor not found.");
 }

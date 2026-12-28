@@ -7,8 +7,8 @@ export function useConfirmedAction(reload, showMessage) {
         if (!(await confirm({ title, message, confirmText, danger }))) return;
         try {
             await run();
-            showMessage(successMessage);
-            reload();
+            await reload();
+            showMessage(successMessage, 'success');
         } catch (error) {
             showMessage(error.response?.data?.message ?? 'Something went wrong.');
         }

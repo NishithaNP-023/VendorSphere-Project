@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import {
     Alert, Box, Button, Chip, MenuItem, Paper, Table, TableBody, TableCell, TableHead, TableRow, TextField, Typography,
 } from '@mui/material';
+import MessageAlert from '../../MessageAlert';
 import { useAuth } from '../../hooks/useAuth';
 import { addDays, formatDate, formatMoney, formatScore, getErrorMessage, toISODate } from '../../utils';
 import { productApi } from '../products/productApi';
@@ -48,7 +49,6 @@ export default function RecommendPage() {
         }
     };
 
-    // Opens the order form with the chosen vendor, item, quantity and date already filled in
     const createOrder = (option) =>
         navigate('/orders/new', {
             state: { vendorId: option.vendorId, productId: result.productId, quantity: result.quantity, expectedDate: result.needByDate },
@@ -79,7 +79,7 @@ export default function RecommendPage() {
                 </Box>
             </form>
 
-            {error && <Alert severity="error" sx={{ mt: 2 }}>{error}</Alert>}
+            <MessageAlert message={error} severity="error" onClose={() => setError('')} sx={{ mt: 2 }} />
 
             {result && (
                 <Box sx={{ mt: 3 }}>

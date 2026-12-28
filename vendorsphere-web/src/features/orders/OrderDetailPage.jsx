@@ -1,8 +1,7 @@
 ﻿import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import {
-    Alert, Box, Button, Paper, Table, TableBody, TableCell, TableHead, TableRow, Typography,
-} from '@mui/material';
+import { Box, Button, Paper, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
+import MessageAlert from '../../MessageAlert';
 import { useAuth } from '../../hooks/useAuth';
 import { formatDate, formatMoney, getErrorMessage } from '../../utils';
 import { orderApi } from './orderApi';
@@ -48,8 +47,11 @@ export default function OrderDetailPage() {
             : { severity: 'warning', text: `Partial delivery: ${pending} item(s) still pending.` });
     };
 
+    const closeError = useCallback(() => setError(''), []);
+    const closeNotice = useCallback(() => setNotice(null), []);
+
     if (!order) {
-        return error ? <Alert severity="error">{error}</Alert> : <Typography>Loading...</Typography>;
+        return error ? <MessageAlert message={error} severity="error" onClose={closeError} /> : <Typography>Loading...</Typography>;
     }
 
     const canCancel = isOfficer && order.status === 'Pending' && order.deliveries.length === 0;
@@ -67,9 +69,9 @@ export default function OrderDetailPage() {
                 <Button component={Link} to="/orders">Back to orders</Button>
             </Box>
 
-            {notice && <Alert severity={notice.severity} sx={{ mb: 2 }} onClose={() => setNotice(null)}>{notice.text}</Alert>}
+            {notice && <MessageAlert message={notice.text} severity={notice.severity} onClose={closeNotice} />}
 
-            {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
+            {error && <MessageAlert message={error} severity="error" onClose={closeError} />}
 
             <Box sx={{ display: 'flex', gap: 6, mb: 3, flexWrap: 'wrap' }}>
                 <div><Typography variant="caption">Vendor</Typography><Typography>{order.vendorName}</Typography></div>

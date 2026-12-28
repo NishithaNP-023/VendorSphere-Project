@@ -3,6 +3,7 @@ import {
     Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Paper, Table, TableBody,
     TableCell, TableHead, TableRow, Typography,
 } from '@mui/material';
+import MessageAlert from '../../MessageAlert';
 import { useAuth } from '../../hooks/useAuth';
 import { formatDateTime, formatScore, getErrorMessage } from '../../utils';
 import { evaluationApi } from './evaluationApi';
@@ -126,8 +127,8 @@ export default function EvaluationPage() {
                 {isAdmin && <Button variant="contained" disabled={busy} onClick={evaluateAll}>Evaluate all vendors</Button>}
             </Box>
 
-            {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
-            {notice && <Alert severity="success" sx={{ mb: 2 }} onClose={() => setNotice('')}>{notice}</Alert>}
+            <MessageAlert message={error} severity="error" onClose={() => setError('')} />
+            <MessageAlert message={notice} severity="success" onClose={() => setNotice('')} />
 
             <Table size="small">
                 <TableHead>

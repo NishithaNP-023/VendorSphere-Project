@@ -1,7 +1,8 @@
 ﻿import { useEffect, useState } from 'react';
 import {
-    Alert, Autocomplete, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, MenuItem, TextField, Typography,
+    Autocomplete, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, MenuItem, TextField, Typography,
 } from '@mui/material';
+import MessageAlert from '../../MessageAlert';
 import { getErrorMessage } from '../../utils';
 import { vendorApi } from '../vendors/vendorApi';
 import { productApi } from './productApi';
@@ -75,7 +76,7 @@ export default function ProductFormDialog({ productId, categories, readOnly, onC
             <form onSubmit={submit}>
                 <DialogTitle>{title}</DialogTitle>
                 <DialogContent>
-                    {error && <Alert severity="error" sx={{ mb: 1 }}>{error}</Alert>}
+                    <MessageAlert message={error} severity="error" onClose={() => setError('')} />
                     {loading ? <Typography>Loading...</Typography> : (
                         <>
                             <TextField label="Name" value={form.name} onChange={setField('name')}

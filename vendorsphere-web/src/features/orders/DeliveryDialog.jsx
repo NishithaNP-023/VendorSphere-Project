@@ -1,5 +1,6 @@
 ﻿import { useState } from 'react';
-import { Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, MenuItem, TextField, Typography } from '@mui/material';
+import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, MenuItem, TextField, Typography } from '@mui/material';
+import MessageAlert from '../../MessageAlert';
 import { getErrorMessage, toISODate } from '../../utils';
 import { orderApi } from './orderApi';
 
@@ -43,7 +44,7 @@ export default function DeliveryDialog({ order, onClose, onSaved }) {
             <form onSubmit={submit}>
                 <DialogTitle>Record delivery for {order.poNumber}</DialogTitle>
                 <DialogContent>
-                    {error && <Alert severity="error" sx={{ mb: 1 }}>{error}</Alert>}
+                    <MessageAlert message={error} severity="error" onClose={() => setError('')} />
 
                     <TextField select required fullWidth margin="dense" label="Item" value={lineId}
                         onChange={(e) => setLineId(e.target.value)}>
